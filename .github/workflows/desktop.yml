@@ -3,6 +3,7 @@ name: Apps de desktop (Linux e Windows)
 on:
   push:
     branches: [main, master, apps-zinidtech]
+  pull_request:
   workflow_dispatch:
 
 jobs:
