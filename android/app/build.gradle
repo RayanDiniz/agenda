@@ -22,7 +22,20 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Chave fixa só para as versões de teste (debug). Assim um APK de teste novo instala por cima do anterior.
+    // Não use esta chave para publicar na Play Store: a versão de loja precisa de uma chave própria e secreta.
+    signingConfigs {
+        teste {
+            storeFile file("teste.keystore")
+            storePassword "android"
+            keyAlias "teste"
+            keyPassword "android"
+        }
+    }
     buildTypes {
+        debug {
+            signingConfig signingConfigs.teste
+        }
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
