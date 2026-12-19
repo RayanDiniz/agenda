@@ -39,7 +39,7 @@ agenda/
 
 ## Gerar os apps
 
-**Pelo GitHub:** cada push na branch `apps-zinidtech` roda dois workflows. Os arquivos ficam em Actions → execução → Artifacts:
+**Pelo GitHub:** cada push na branch `main` (ou na `master`, enquanto ela for a padrão, ou na `apps-zinidtech`) roda dois workflows. Os arquivos ficam em Actions → execução → Artifacts:
 - "APK Android (debug)": `agenda-debug-apk`
 - "Apps de desktop (Linux e Windows)": `agenda-linux` (AppImage e .deb) e `agenda-windows` (instalador e portátil)
 

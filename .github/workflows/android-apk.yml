@@ -2,7 +2,7 @@ name: APK Android (debug)
 
 on:
   push:
-    branches: [apps-zinidtech]
+    branches: [main, master, apps-zinidtech]
   workflow_dispatch:
 
 jobs:
