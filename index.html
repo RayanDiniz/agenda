@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <title>Agenda</title>
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="zt-apps.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="zt-app" id="principal">
+    <header class="zt-barra">
+      <h1 id="titulo-tela">Agenda<span class="zt-ponto">.</span></h1>
+      <button class="zt-icone-botao" id="ir-hoje" type="button" aria-label="Ir para hoje" title="Hoje"></button>
+      <div class="menu-caixa">
+        <button class="zt-icone-botao" id="abrir-menu" type="button" aria-label="Mais opções" aria-haspopup="true" aria-expanded="false"></button>
+        <div class="menu" id="menu" role="menu" hidden>
+          <button type="button" role="menuitem" id="exportar"></button>
+          <button type="button" role="menuitem" id="importar"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Aba Calendário -->
+    <main class="zt-conteudo" id="aba-calendario">
+      <div class="mes-topo">
+        <button class="zt-icone-botao" id="mes-anterior" type="button" aria-label="Mês anterior"></button>
+        <h2 id="mes-nome" aria-live="polite"></h2>
+        <button class="zt-icone-botao" id="mes-seguinte" type="button" aria-label="Mês seguinte"></button>
+      </div>
+      <div class="semana" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+      <div class="mes" id="mes" role="grid" aria-label="Dias do mês"></div>
+      <h3 class="zt-rotulo" id="dia-nome"></h3>
+      <ul class="zt-lista" id="dia-itens"></ul>
+      <p class="zt-apoio dia-vazio" id="dia-vazio" hidden>Nada marcado para este dia.</p>
+    </main>
+
+    <!-- Aba Tarefas -->
+    <main class="zt-conteudo" id="aba-tarefas" hidden>
+      <form class="nova-rapida" id="nova-rapida">
+        <input class="zt-campo" id="tarefa-rapida" type="text" placeholder="Nova tarefa" maxlength="200" autocomplete="off" aria-label="Nova tarefa">
+        <button class="zt-botao zt-botao--principal" type="submit" aria-label="Adicionar tarefa" id="botao-rapida"></button>
+      </form>
+      <div id="grupos"></div>
+      <div class="zt-vazio" id="tarefas-vazio" hidden>
+        <img src="icone.svg" alt="">
+        <strong>Nenhuma tarefa</strong>
+        <span>Escreva acima ou toque no + para criar com data.</span>
+      </div>
+    </main>
+
+    <button class="zt-fab" id="novo" type="button" aria-label="Novo compromisso ou tarefa"></button>
+
+    <nav class="abas" aria-label="Seções">
+      <button type="button" class="aba ativa" data-aba="calendario" aria-current="page"><span class="aba-icone" data-icone="hoje"></span>Calendário</button>
+      <button type="button" class="aba" data-aba="tarefas"><span class="aba-icone" data-icone="lista"></span>Tarefas<span class="contador" id="contador" hidden></span></button>
+    </nav>
+  </div>
+
+  <!-- Folha de criar e editar -->
+  <section class="zt-folha" id="folha" hidden aria-labelledby="folha-titulo">
+    <header class="zt-barra">
+      <button class="zt-icone-botao" id="fechar-folha" type="button" aria-label="Fechar"></button>
+      <h2 class="folha-titulo" id="folha-titulo">Novo</h2>
+      <button class="zt-icone-botao" id="apagar" type="button" aria-label="Apagar" hidden></button>
+    </header>
+    <form class="formulario" id="formulario" novalidate>
+      <div class="tipo" role="radiogroup" aria-label="Tipo" id="tipo">
+        <button type="button" role="radio" data-tipo="evento" aria-checked="true">Compromisso</button>
+        <button type="button" role="radio" data-tipo="tarefa" aria-checked="false">Tarefa</button>
+      </div>
+      <label class="campo-rotulo" for="f-titulo">Título</label>
+      <input class="zt-campo" id="f-titulo" type="text" maxlength="200" placeholder="Ex.: Reunião com cliente" required>
+      <p class="erro" id="erro-titulo" hidden>Escreva um título.</p>
+
+      <label class="campo-rotulo" for="f-data">Data</label>
+      <input class="zt-campo" id="f-data" type="date">
+      <label class="sem-data so-tarefa"><input class="zt-check" type="checkbox" id="f-sem-data"> Sem data</label>
+
+      <div class="so-evento horarios">
+        <div>
+          <label class="campo-rotulo" for="f-inicio">Início</label>
+          <input class="zt-campo" id="f-inicio" type="time">
+        </div>
+        <div>
+          <label class="campo-rotulo" for="f-fim">Fim</label>
+          <input class="zt-campo" id="f-fim" type="time">
+        </div>
+      </div>
+      <p class="zt-apoio so-evento">Sem horário, o compromisso fica como dia inteiro.</p>
+      <p class="erro" id="erro-hora" hidden>O fim precisa ser depois do início.</p>
+
+      <label class="campo-rotulo so-evento" for="f-nota">Observação</label>
+      <textarea class="zt-campo so-evento" id="f-nota" rows="3" maxlength="1000" placeholder="Local, link, o que levar..."></textarea>
+
+      <button class="zt-botao zt-botao--principal salvar" type="submit">Salvar</button>
+    </form>
+  </section>
+
+  <script src="zt-comum.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
