@@ -1,0 +1,99 @@
+/* Agenda: só o que é deste app. O padrão comum está em zt-apps.css. */
+.zt-barra h1 { cursor: default; }
+.zt-conteudo { padding-bottom: 150px; }
+
+/* Menu de opções */
+.menu-caixa { position: relative; }
+.menu {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 5; min-width: 200px; padding: var(--zt-esp-1);
+  background: var(--zt-superficie); border: 1px solid var(--zt-borda); border-radius: var(--zt-raio-md);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column;
+}
+.menu button {
+  display: flex; align-items: center; gap: var(--zt-esp-3); min-height: var(--zt-alvo); padding: 0 var(--zt-esp-3);
+  border: 0; border-radius: var(--zt-raio-sm); background: none; text-align: left; cursor: pointer;
+}
+.menu button:hover { background: var(--zt-superficie-alta); }
+.menu svg { width: 20px; height: 20px; stroke: var(--zt-texto-apoio); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Calendário */
+.mes-topo { display: flex; align-items: center; justify-content: space-between; margin: var(--zt-esp-1) 0 var(--zt-esp-2); }
+.mes-topo h2 { margin: 0; font-size: var(--zt-texto-lg); font-weight: 600; }
+.semana, .mes { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+.semana span { font-size: var(--zt-texto-xs); font-weight: 600; color: var(--zt-texto-fraco); padding: var(--zt-esp-1) 0; }
+.mes { gap: 2px; }
+.dia {
+  position: relative; aspect-ratio: 1 / 1; max-height: 64px; border: 0; border-radius: var(--zt-raio-md);
+  background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: var(--zt-texto-md); font-variant-numeric: tabular-nums; transition: background var(--zt-transicao);
+}
+.dia:hover { background: var(--zt-painel); }
+.dia.fora { color: var(--zt-texto-fraco); }
+.dia .num { width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--zt-raio-total); }
+.dia.selecionado { background: var(--zt-superficie); }
+.dia.hoje .num { background: var(--zt-vermelho); color: var(--zt-texto); font-weight: 700; }
+.dia .pontos { position: absolute; bottom: 5px; display: flex; gap: 3px; height: 5px; }
+.dia .pontos i { width: 5px; height: 5px; border-radius: 50%; background: var(--zt-texto); }
+.dia .pontos i.t { background: var(--zt-texto-apoio); }
+
+/* Itens do dia */
+.dia-vazio { padding: var(--zt-esp-2) 0; }
+.item { display: flex; align-items: center; gap: var(--zt-esp-3); padding: var(--zt-esp-3) var(--zt-esp-4); cursor: pointer; }
+.item .hora { flex: 0 0 52px; font-size: var(--zt-texto-sm); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.item .hora small { display: block; color: var(--zt-texto-apoio); font-weight: 400; }
+.item .barra { align-self: stretch; width: 3px; border-radius: 2px; background: var(--zt-vermelho); }
+.item .info { flex: 1; min-width: 0; }
+.item .info strong { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.item .info span { display: block; color: var(--zt-texto-apoio); font-size: var(--zt-texto-sm); white-space: pre-wrap; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.item.feita .info strong { text-decoration: line-through; color: var(--zt-texto-apoio); }
+
+/* Tarefas */
+.nova-rapida { display: flex; gap: var(--zt-esp-2); margin: var(--zt-esp-1) 0 var(--zt-esp-2); }
+.nova-rapida .zt-botao { padding: 0; width: var(--zt-alvo); flex: 0 0 auto; border-radius: var(--zt-raio-sm); }
+.grupo-topo { display: flex; align-items: center; justify-content: space-between; }
+.grupo-topo .zt-botao--texto { min-height: 36px; font-size: var(--zt-texto-sm); }
+.zt-rotulo.atrasadas { color: var(--zt-alerta); }
+.etiqueta-atrasada { background: rgba(245, 158, 11, 0.14); color: var(--zt-alerta); }
+.abrir-feitas { background: none; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.abrir-feitas svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.4; transition: rotate var(--zt-transicao); }
+.abrir-feitas[aria-expanded="true"] svg { rotate: 90deg; }
+
+/* Abas embaixo */
+.abas {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; justify-content: center; gap: var(--zt-esp-2);
+  padding: var(--zt-esp-2) var(--zt-esp-4) calc(var(--zt-esp-2) + env(safe-area-inset-bottom));
+  background: var(--zt-painel); border-top: 1px solid var(--zt-borda);
+}
+.aba {
+  flex: 1; max-width: 220px; min-height: 52px; border: 0; border-radius: var(--zt-raio-md); background: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: var(--zt-texto-apoio); font-size: var(--zt-texto-xs); font-weight: 600; position: relative;
+}
+.aba svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.aba.ativa { color: var(--zt-texto); }
+.aba.ativa svg { stroke: var(--zt-vermelho); }
+.contador {
+  position: absolute; top: 4px; left: calc(50% + 8px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--zt-superficie-alta); color: var(--zt-texto); font-size: 11px; line-height: 18px;
+}
+.zt-fab { bottom: calc(84px + env(safe-area-inset-bottom)); }
+.zt-aviso { bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+/* Folha de criar e editar */
+.folha-titulo { flex: 1; margin: 0; font-size: var(--zt-texto-lg); font-weight: 700; }
+.formulario { flex: 1; overflow-y: auto; width: 100%; max-width: 560px; margin: 0 auto; padding: 0 var(--zt-esp-4) var(--zt-esp-8); display: flex; flex-direction: column; }
+.tipo { display: flex; gap: 4px; padding: 4px; background: var(--zt-painel); border-radius: var(--zt-raio-md); margin: var(--zt-esp-2) 0 var(--zt-esp-2); }
+.tipo button { flex: 1; min-height: 44px; border: 0; border-radius: var(--zt-raio-sm); background: none; color: var(--zt-texto-apoio); font-weight: 600; cursor: pointer; }
+.tipo button[aria-checked="true"] { background: var(--zt-superficie-alta); color: var(--zt-texto); }
+.campo-rotulo { font-size: var(--zt-texto-sm); font-weight: 600; color: var(--zt-texto-apoio); margin: var(--zt-esp-4) 0 var(--zt-esp-1); }
+.horarios { display: grid; grid-template-columns: 1fr 1fr; gap: var(--zt-esp-3); }
+.horarios > div { display: flex; flex-direction: column; }
+.formulario .zt-apoio { margin: var(--zt-esp-2) 0 0; }
+.sem-data { display: flex; align-items: center; gap: var(--zt-esp-3); margin-top: var(--zt-esp-3); cursor: pointer; }
+textarea.zt-campo { resize: vertical; min-height: 88px; }
+input[type="date"].zt-campo, input[type="time"].zt-campo { color-scheme: dark; }
+.erro { color: var(--zt-erro); font-size: var(--zt-texto-sm); margin: var(--zt-esp-1) 0 0; }
+.salvar { margin-top: var(--zt-esp-8); }
+.formulario[data-tipo="tarefa"] .so-evento, .formulario[data-tipo="evento"] .so-tarefa { display: none; }
+.grupo-topo > .zt-botao--texto { margin: var(--zt-esp-6) 0 var(--zt-esp-2); min-height: 32px; }
