@@ -19,11 +19,11 @@
 /* Calendário */
 .mes-topo { display: flex; align-items: center; justify-content: space-between; margin: var(--zt-esp-1) 0 var(--zt-esp-2); }
 .mes-topo h2 { margin: 0; font-size: var(--zt-texto-lg); font-weight: 600; }
-.semana, .mes { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+/* minmax(0, 1fr): sem isso, em telas de 360px os dias ficam mais largos que a coluna e o sábado é cortado. */
+.semana, .mes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; }
 .semana span { font-size: var(--zt-texto-xs); font-weight: 600; color: var(--zt-texto-fraco); padding: var(--zt-esp-1) 0; }
-.mes { gap: 2px; }
 .dia {
-  position: relative; aspect-ratio: 1 / 1; max-height: 64px; border: 0; border-radius: var(--zt-raio-md);
+  position: relative; aspect-ratio: 1 / 1; max-height: 64px; min-width: 0; border: 0; border-radius: var(--zt-raio-md);
   background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
   font-size: var(--zt-texto-md); font-variant-numeric: tabular-nums; transition: background var(--zt-transicao);
 }
