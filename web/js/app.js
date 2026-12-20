@@ -6,16 +6,13 @@
   const MESES_NOME = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
   const DIAS_NOME = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
 
-  let dados = ZT.carregar(CHAVE, null);
-  if (!dados || !Array.isArray(dados.eventos) || !Array.isArray(dados.tarefas)) dados = { versao: 1, eventos: [], tarefas: [] };
+  const { chaveData, deChave, somarDias, valida, limparDados, mesclar } = window.AgendaDatas;
+
+  let dados = limparDados(ZT.carregar(CHAVE, null), ZT.novoId);
   const guardar = () => ZT.salvar(CHAVE, dados);
 
   // ---------- Datas (sempre no horário local, como "AAAA-MM-DD") ----------
-  const chaveData = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const deChave = (c) => { const [a, m, d] = c.split("-").map(Number); return new Date(a, m - 1, d); };
   const hojeChave = () => chaveData(new Date());
-  const somarDias = (c, n) => { const d = deChave(c); d.setDate(d.getDate() + n); return chaveData(d); };
-  const valida = (c) => typeof c === "string" && /^\d{4}-\d{2}-\d{2}$/.test(c);
 
   // "hoje", "amanhã", "ontem", "seg, 22 dez" ou "22 dez 2027"
   function dataCurtaDia(c) {
@@ -366,19 +363,7 @@
   $("importar").addEventListener("click", async () => {
     const lido = await ZT.importar();
     if (!lido) return;
-    let n = 0;
-    for (const e of Array.isArray(lido.eventos) ? lido.eventos : []) {
-      if (!e || typeof e.id !== "string" || !valida(e.data) || dados.eventos.some((x) => x.id === e.id)) continue;
-      dados.eventos.push({ id: e.id, titulo: String(e.titulo || "Sem título"), data: e.data, inicio: /^\d\d:\d\d$/.test(e.inicio) ? e.inicio : "",
-        fim: /^\d\d:\d\d$/.test(e.fim) ? e.fim : "", nota: String(e.nota || ""), criado: Number(e.criado) || Date.now() });
-      n++;
-    }
-    for (const t of Array.isArray(lido.tarefas) ? lido.tarefas : []) {
-      if (!t || typeof t.id !== "string" || dados.tarefas.some((x) => x.id === t.id)) continue;
-      dados.tarefas.push({ id: t.id, titulo: String(t.titulo || "Sem título"), data: valida(t.data) ? t.data : "", feita: !!t.feita,
-        criada: Number(t.criada) || Date.now(), feitaEm: Number(t.feitaEm) || null });
-      n++;
-    }
+    const n = mesclar(dados, lido, ZT.novoId);
     guardar();
     desenhar();
     ZT.aviso(`${n} ${n === 1 ? "item novo importado" : "itens novos importados"}.`);
@@ -390,7 +375,7 @@
     if (hojeChave() !== ultimoDia) { ultimoDia = hojeChave(); desenhar(); }
   }, 60000);
   window.addEventListener("storage", (e) => {
-    if (e.key === CHAVE && $("folha").hidden) { dados = ZT.carregar(CHAVE, dados); desenhar(); }
+    if (e.key === CHAVE && $("folha").hidden) { dados = limparDados(ZT.carregar(CHAVE, dados), ZT.novoId); desenhar(); }
   });
 
   trocarAba("calendario");

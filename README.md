@@ -1,64 +1,89 @@
+<p align="center">
+  <img src="design/icones/agenda-1024.png" alt="Ícone da Agenda" width="128">
+</p>
+
 <h1 align="center">Agenda</h1>
 
-<p align="center">Agenda da ZinidTech com calendário e tarefas num app só: simples, rápida e sem internet. App Android e de desktop para Linux e Windows.</p>
+<p align="center">
+  Calendário e tarefas num app só, da <b>ZinidTech</b>.<br>
+  Funciona no navegador, no Android, no Linux e no Windows, sem anúncios e sem coletar dados.
+</p>
 
-## O que faz
+<p align="center">
+  <a href="https://github.com/RayanDiniz/agenda/releases/latest/download/Agenda-Android.apk"><img src="https://img.shields.io/badge/Android-baixar%20APK-101114?style=flat-square&logo=android&logoColor=3DDC84" alt="Android"></a>
+  <a href="https://github.com/RayanDiniz/agenda/releases/latest/download/Agenda-Windows-Instalador.exe"><img src="https://img.shields.io/badge/Windows-baixar-101114?style=flat-square&logo=windows&logoColor=white" alt="Windows"></a>
+  <a href="https://github.com/RayanDiniz/agenda/releases/latest/download/Agenda-Linux.AppImage"><img src="https://img.shields.io/badge/Linux-baixar-101114?style=flat-square&logo=linux&logoColor=white" alt="Linux"></a>
+</p>
 
-**Calendário**
-- Mês inteiro, com o dia de hoje em vermelho e marcas nos dias que têm compromisso (ponto branco) ou tarefa pendente (ponto cinza).
+<p align="center">
+  <img src="play-store/captura-1-calendario.png" alt="Agenda com o calendário do mês e os compromissos de hoje" width="260">
+</p>
+
+## Baixar
+
+A versão mais nova de cada plataforma está em **[Releases → Latest](https://github.com/RayanDiniz/agenda/releases/latest)**,
+e as versões antigas continuam na **[lista de versões](https://github.com/RayanDiniz/agenda/releases)**.
+
+| Plataforma | Download |
+|---|---|
+| 🌐 Web | abra `web/index.html` no navegador (o site ainda não foi criado) |
+| 🤖 Android | [Agenda-Android.apk](https://github.com/RayanDiniz/agenda/releases/latest/download/Agenda-Android.apk) |
+| 🪟 Windows | [Instalador](https://github.com/RayanDiniz/agenda/releases/latest/download/Agenda-Windows-Instalador.exe) · [Portátil, sem instalar](https://github.com/RayanDiniz/agenda/releases/latest/download/Agenda-Windows-Portatil.exe) |
+| 🐧 Linux | [AppImage](https://github.com/RayanDiniz/agenda/releases/latest/download/Agenda-Linux.AppImage) · [.deb (Debian, Ubuntu, Mint)](https://github.com/RayanDiniz/agenda/releases/latest/download/Agenda-Linux.deb) |
+
+No Android, permita instalar apps desta fonte quando o celular pedir. No Windows, se aparecer o aviso do SmartScreen,
+clique em **Mais informações** e depois em **Executar assim mesmo**.
+
+## Recursos
+
+- Calendário do mês com o dia de hoje em vermelho e marcas nos dias que têm compromisso (ponto branco) ou tarefa pendente (ponto cinza).
 - Tocar num dia mostra os compromissos por horário e as tarefas daquele dia.
 - Compromissos com título, data, início e fim (ou dia inteiro) e observação.
-- Setas trocam o mês; o botão de calendário volta para hoje. No desktop, as setas do teclado andam pelos dias.
-
-**Tarefas**
-- Campo rápido para anotar uma tarefa sem data.
-- Tarefas com data aparecem também no calendário.
-- Grupos: Atrasadas, Hoje, Próximas, Sem data e Concluídas (com Limpar). A aba mostra quantas estão atrasadas ou para hoje.
-
-**Comum**
-- Apagar mostra um aviso com **Desfazer**.
-- Exporta e importa uma cópia (arquivo `.json`). No Android, a cópia vai para a área de transferência.
-- Tudo fica no aparelho, sem conta e sem internet. Ainda não há lembretes (notificações).
+- Tarefas com ou sem data, em Atrasadas, Hoje, Próximas, Sem data e Concluídas (com Limpar). A aba mostra quantas estão atrasadas ou para hoje.
+- Apagar mostra um aviso com Desfazer.
+- Exporta e importa uma cópia (`.json`); ao importar, só entram os itens que ainda não existem.
+- No computador, as setas andam pelos dias, `PageUp` e `PageDown` trocam o mês e `Esc` fecha a folha.
+- Ainda não há lembretes (notificações).
+- Funciona sem internet. Sem anúncios, sem conta e sem coleta de dados ([política de privacidade](web/politica-de-privacidade.html)).
 
 ## Estrutura
 
 ```
-agenda/
-├── index.html, app.js, style.css    o app
-├── icone.svg                        ícone usado dentro do app (gerado)
-├── design/padrao/                   padrão visual dos apps da ZinidTech (cópia): cores, fonte Inter, componentes
-├── design/icones/                   ícones no estilo do pacote (gerar-icones.py)
-├── capacitor.config.json            app Android com.rayandiniz.agenda
-├── scripts/copiar-web.mjs           copia o app e o padrão para www/
-├── android/                         projeto Android gerado pelo Capacitor
-├── electron/main.cjs                janela do app de desktop (Linux e Windows)
-├── build/                           ícones do desktop (icon.png e icon.ico)
-├── .github/workflows/               gera o APK e os apps de desktop no GitHub Actions
-└── versao-antiga/                   o to-do em React de 2022, guardado como estava
+web/            o app em HTML, CSS e JavaScript: o site e a base de todas as plataformas
+android/        app Android (Capacitor)
+desktop/        apps de desktop (Electron): electron/ comum, linux/ e windows/ com os recursos de cada um
+play-store/     textos e imagens da página da Play Store
+design/icones/  ícone da Agenda e o gerador de todos os tamanhos
+tests/          testes das datas e da conferência dos dados
+docs/           documentação
+versao-antiga/  o to-do em React de 2022, guardado como estava
 ```
 
-## Baixar o APK de teste
+Detalhes em [docs/ESTRUTURA.md](docs/ESTRUTURA.md).
 
-No celular, abra https://github.com/RayanDiniz/agenda/releases/download/teste/agenda-teste.apk e instale (o Android pede para permitir apps desta fonte).
-O link é sempre o mesmo e traz a versão mais nova da `main`. Cada versão nova instala por cima da anterior, sem perder os dados.
-É uma versão de teste, não a da loja.
+## Desenvolvimento
 
-## Gerar os apps
-
-**Pelo GitHub:** cada push na branch `main` (ou na `master`, enquanto ela for a padrão, ou na `apps-zinidtech`) roda dois workflows. Os arquivos ficam em Actions → execução → Artifacts:
-- "APK Android (debug)": `agenda-debug-apk`
-- "Apps de desktop (Linux e Windows)": `agenda-linux` (AppImage e .deb) e `agenda-windows` (instalador e portátil)
-
-**No seu PC** (Node 24; para o Android também JDK 21 e Android SDK):
+Precisa do Node 24. O Android pede também o JDK 21 e o Android SDK.
 
 ```bash
 npm install
-npm run desktop            # abre o app no PC
-npm run android:apk        # APK em android/app/build/outputs/apk/debug/app-debug.apk
-npm run desktop:linux      # instaláveis em dist/
-npm run desktop:windows
+npm test                 # testes das datas e da conferência dos dados
+npm run desktop          # abre o app de desktop
+npm run desktop:linux    # gera AppImage e .deb em dist/
+npm run desktop:windows  # gera o instalador e o portátil em dist/
+npm run android:apk      # gera o APK de debug
 ```
 
-**Ícones:** veja `design/icones/ESTILO.md`. Depois de mudar um glifo, rode `npm run icones`.
+Para ver o site, basta abrir `web/index.html` no navegador.
 
-**Padrão visual:** veja `design/padrao/PADRAO-VISUAL.md`. É uma cópia do padrão comum dos apps simples da ZinidTech; mude o padrão em todos os apps juntos.
+## Documentação
+
+- [Estrutura e decisões](docs/ESTRUTURA.md)
+- [Análise de segurança](docs/SEGURANCA.md)
+- [Versões oficiais e downloads](docs/VERSOES.md)
+- [Publicar na Play Store](docs/PLAY-STORE.md)
+- [Ícone e estilo](design/icones/ESTILO.md)
+
+## Ajude o projeto
+
+Para apoiar o trabalho, você pode enviar um Pix pelo link https://livepix.gg/rayandiniz
